@@ -1,0 +1,2889 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<meta name="description" content="Семён Прохоров — начинающий веб-разработчик. HTML, CSS, JavaScript, FitSpace, современные интерфейсы и цифровые продукты.">
+<title>Семён Прохоров — Web Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050807;
+    --bg2: #080e0b;
+    --card: #0a1410;
+    --green: #00ff88;
+    --green2: #10b981;
+    --white: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(0,255,136,.15);
+    --heading: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    scrollbar-width: thin;
+    scrollbar-color: #145d3c #050807;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--body);
+    overflow-x: hidden;
+    line-height: 1.65;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .10;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--green);
+    color: #031009;
+}
+
+.container {
+    width: min(1160px, calc(100% - 64px));
+    margin: auto;
+}
+
+.mono {
+    font-family: var(--mono);
+}
+
+.green {
+    color: var(--green);
+}
+
+.section {
+    padding: 125px 0;
+    position: relative;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green);
+    font: 10px var(--mono);
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.section-label::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--green);
+}
+
+.section-title {
+    font: 600 clamp(38px, 5.3vw, 65px)/1.08 var(--heading);
+    letter-spacing: -2.5px;
+}
+
+.section-description {
+    max-width: 490px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 78px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    background: rgba(5,8,7,.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.045);
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font: 700 22px var(--heading);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #9aa79f;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-links .nav-cta {
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 4px;
+}
+
+.nav-cta:hover {
+    background: rgba(0,255,136,.08);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--green);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 13px 23px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: #031009;
+    box-shadow: 0 0 35px rgba(0,255,136,.12);
+}
+
+.btn-primary:hover {
+    background: #79ffba;
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px rgba(0,255,136,.27);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.16);
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--green);
+    color: var(--green);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    right: -200px;
+    top: -150px;
+    background: radial-gradient(circle, rgba(0,255,136,.08), transparent 68%);
+    pointer-events: none;
+}
+
+#three-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* The SP medallion is revealed only when the travelling coin reaches it. */
+.about-3d-canvas {
+    opacity: 0;
+    transition: opacity .18s linear;
+}
+
+.about-visual::before,
+.about-visual::after {
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.about-visual.sp-revealed::before,
+.about-visual.sp-revealed::after {
+    opacity: .5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hero-content a {
+    pointer-events: auto;
+}
+
+.hero-status {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--green);
+    font: 10px var(--mono);
+    letter-spacing: 2px;
+    margin-bottom: 33px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .35; }
+}
+
+.hero h1 {
+    font: 700 clamp(55px, 9.5vw, 112px)/.98 var(--heading);
+    letter-spacing: -6px;
+    max-width: 900px;
+}
+
+.hero h1 .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--green);
+}
+
+.hero-subtitle {
+    max-width: 480px;
+    margin-top: 30px;
+    color: #a4b2a9;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-subtitle strong {
+    color: white;
+    font-weight: 500;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 38px;
+}
+
+.hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 36px;
+    left: 0;
+    right: 0;
+    color: #67766c;
+    font: 9px var(--mono);
+    letter-spacing: 1.5px;
+}
+
+.hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-scroll span {
+    width: 35px;
+    height: 1px;
+    background: var(--green);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.about-text {
+    margin-top: 27px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.about-text p + p {
+    margin-top: 17px;
+}
+
+.about-text strong {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.about-visual {
+    min-height: 400px;
+    border: 1px solid var(--border);
+    background:
+        radial-gradient(circle at center, rgba(0,255,136,.11), transparent 60%),
+        linear-gradient(140deg, #102119, #070c09);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.about-visual::before,
+.about-visual::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(0,255,136,.2);
+    border-radius: 50%;
+}
+
+.about-visual::after {
+    width: 340px;
+    height: 340px;
+    border-style: dashed;
+    opacity: .5;
+}
+
+.about-symbol {
+    position: relative;
+    z-index: 2;
+    font: 700 125px var(--heading);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--green);
+    text-shadow: 0 0 45px rgba(0,255,136,.2);
+}
+
+.visual-code {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    color: #718078;
+    font: 9px var(--mono);
+    letter-spacing: 1px;
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    justify-content: space-between;
+    color: #718078;
+    font: 9px var(--mono);
+}
+
+.goals {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.goal {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    padding: 13px 15px;
+    border: 1px solid rgba(255,255,255,.065);
+    background: rgba(255,255,255,.018);
+    border-radius: 4px;
+    color: #b7c5bc;
+    font-size: 12px;
+}
+
+.goal i {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(0,255,136,.5);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* SKILLS */
+
+.skills-section {
+    background: linear-gradient(180deg, transparent, rgba(8,19,12,.55), transparent);
+}
+
+.skills-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 55px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.spotlight {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    background: radial-gradient(
+        350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0,255,136,.12),
+        transparent 65%
+    );
+    transition: opacity .3s;
+    pointer-events: none;
+}
+
+.spotlight:hover::before {
+    opacity: 1;
+}
+
+.skill-card {
+    padding: 32px;
+    min-height: 280px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 7px;
+    background: rgba(10,20,16,.85);
+    transition: transform .35s, border-color .35s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,255,136,.35);
+}
+
+.skill-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--green);
+    font: 15px var(--mono);
+    margin-bottom: 27px;
+}
+
+.skill-card h3 {
+    font: 600 23px var(--heading);
+    margin-bottom: 13px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 430px;
+}
+
+.skill-tags {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+}
+
+.tag {
+    padding: 6px 9px;
+    border: 1px solid rgba(0,255,136,.13);
+    border-radius: 3px;
+    background: rgba(0,255,136,.045);
+    color: #94c9a9;
+    font: 9px var(--mono);
+}
+
+/* FITSPACE SHOWCASE */
+
+.fitspace-section {
+    overflow: hidden;
+}
+
+.fitspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 48px;
+}
+
+.project-status {
+    padding: 9px 13px;
+    border: 1px solid rgba(0,255,136,.2);
+    background: rgba(0,255,136,.055);
+    color: var(--green);
+    font: 9px var(--mono);
+    letter-spacing: 1px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.fitspace-card {
+    border: 1px solid rgba(0,255,136,.19);
+    border-radius: 9px;
+    background:
+        radial-gradient(ellipse at 75% 0%, rgba(0,255,136,.055), transparent 55%),
+        #09110d;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.fitspace-preview {
+    position: relative;
+    min-height: 440px;
+    border: 1px solid rgba(0,255,136,.16);
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 75% 40%, rgba(0,255,136,.18), transparent 40%),
+        linear-gradient(135deg, #12291b, #060c08);
+}
+
+.preview-browser {
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(4,10,7,.88);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+}
+
+.browser-bar {
+    height: 36px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 13px;
+}
+
+.browser-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    opacity: .8;
+}
+
+.browser-address {
+    margin-left: 12px;
+    font: 9px var(--mono);
+    color: #718078;
+}
+
+.fit-preview-content {
+    padding: 35px 30px;
+}
+
+.fit-preview-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 48px;
+}
+
+.fit-preview-logo {
+    font: 700 20px var(--heading);
+    color: white;
+}
+
+.fit-preview-logo span {
+    color: var(--green);
+}
+
+.fit-preview-links {
+    display: flex;
+    gap: 19px;
+    color: #a3b2a8;
+    font-size: 9px;
+}
+
+.fit-preview-hero {
+    max-width: 440px;
+}
+
+.fit-preview-hero small {
+    color: var(--green);
+    font: 9px var(--mono);
+    letter-spacing: 2px;
+}
+
+.fit-preview-hero h3 {
+    font: 700 clamp(31px, 5vw, 52px)/1.05 var(--heading);
+    margin: 14px 0;
+    letter-spacing: -2px;
+}
+
+.fit-preview-hero p {
+    color: #9ba99f;
+    font-size: 11px;
+    max-width: 320px;
+    line-height: 1.8;
+}
+
+.fit-preview-button {
+    display: inline-block;
+    background: var(--green);
+    color: #041009;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 10px 15px;
+    margin-top: 18px;
+    border-radius: 2px;
+}
+
+.fit-preview-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 35px;
+}
+
+.fit-preview-card {
+    min-height: 76px;
+    border: 1px solid rgba(0,255,136,.15);
+    border-radius: 4px;
+    background: rgba(0,255,136,.05);
+    padding: 13px;
+}
+
+.fit-preview-card span {
+    color: var(--green);
+    font: 9px var(--mono);
+}
+
+.fit-preview-card p {
+    color: #b9c9bf;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.fit-preview-orb {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: 7%;
+    top: 19%;
+    border: 1px solid rgba(0,255,136,.32);
+    border-radius: 50%;
+    box-shadow:
+        0 0 40px rgba(0,255,136,.1),
+        inset 0 0 40px rgba(0,255,136,.08);
+    pointer-events: none;
+}
+
+.fit-preview-orb::before,
+.fit-preview-orb::after {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(0,255,136,.22);
+    border-radius: 50%;
+    transform: rotateX(60deg);
+}
+
+.fit-preview-orb::after {
+    transform: rotateY(60deg);
+}
+
+.fitspace-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    padding: 43px 10px 12px;
+}
+
+.fitspace-details h3 {
+    font: 600 24px var(--heading);
+    margin-bottom: 20px;
+}
+
+.feature-list {
+    display: grid;
+    gap: 13px;
+}
+
+.feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: #aab8af;
+    font-size: 12px;
+}
+
+.feature span {
+    color: var(--green);
+    font-family: var(--mono);
+}
+
+.fitspace-details p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.project-tags {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.project-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #a6b6aa;
+    font: 10px var(--mono);
+    margin-top: 25px;
+    padding: 10px 13px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 4px;
+}
+
+.project-note span {
+    color: var(--green);
+}
+
+/* FUTURE PROJECTS */
+
+.future-projects {
+    margin-top: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 26px 30px;
+    border: 1px dashed rgba(0,255,136,.22);
+    border-radius: 6px;
+    background: rgba(0,255,136,.025);
+}
+
+.future-projects h3 {
+    font: 600 19px var(--heading);
+}
+
+.future-projects p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* DIRECTIONS */
+
+.directions-section {
+    background: linear-gradient(180deg, transparent, rgba(8,19,12,.55), transparent);
+}
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 45px;
+}
+
+.direction-card {
+    min-height: 155px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 6px;
+    background: rgba(10,20,16,.65);
+    transition: .35s;
+}
+
+.direction-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,255,136,.35);
+}
+
+.direction-icon {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 19px;
+    filter: saturate(.8);
+}
+
+.direction-card h3 {
+    font: 500 15px var(--heading);
+}
+
+.direction-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* CONTACTS */
+
+.contact-box {
+    position: relative;
+    overflow: hidden;
+    padding: 70px;
+    border: 1px solid rgba(0,255,136,.2);
+    border-radius: 8px;
+    background:
+        radial-gradient(ellipse at 90% 50%, rgba(0,255,136,.12), transparent 48%),
+        linear-gradient(130deg, #0d1912, #070c09);
+}
+
+.contact-box h2 {
+    font: 600 clamp(40px, 6vw, 70px)/1.08 var(--heading);
+    letter-spacing: -3px;
+}
+
+.contact-box > p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 490px;
+    margin-top: 19px;
+}
+
+.contact-orbit {
+    position: absolute;
+    right: -90px;
+    top: -110px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(0,255,136,.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 40px rgba(0,255,136,.025), 0 0 0 80px rgba(0,255,136,.015);
+    pointer-events: none;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+    position: relative;
+    z-index: 2;
+}
+
+.copy-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 19px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.025);
+    color: #d3ddd6;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.copy-button:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.copy-notice {
+    position: fixed;
+    z-index: 200;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    padding: 12px 20px;
+    border: 1px solid rgba(0,255,136,.35);
+    border-radius: 5px;
+    background: #0c1911;
+    color: var(--green);
+    font: 11px var(--mono);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    pointer-events: none;
+}
+
+.copy-notice.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid rgba(255,255,255,.06);
+    padding: 27px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-copy {
+    color: #718078;
+    font-size: 10px;
+}
+
+.footer-brand {
+    color: #9ba99f;
+    font: 10px var(--mono);
+}
+
+.footer-brand span {
+    color: var(--green);
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+/* Reveal animation is progressive enhancement: content stays visible if JS/CDN fails. */
+.js-reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+.js-reveal-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+
+/* RESPONSIVE */
+
+
+/* ADDITIONAL THREE.JS OBJECTS */
+.about-3d-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.about-symbol {
+    display: none;
+}
+
+.visual-code,
+.visual-caption {
+    z-index: 3;
+}
+
+.skills-3d-stage {
+    position: relative;
+    height: clamp(210px, 27vw, 330px);
+    margin: -20px 0 34px;
+    overflow: hidden;
+    border: 1px solid rgba(0,255,136,.13);
+    border-radius: 8px;
+    background: radial-gradient(ellipse at 50% 70%, rgba(0,255,136,.09), transparent 58%),
+                linear-gradient(120deg, rgba(7,15,11,.75), rgba(4,9,7,.35));
+}
+
+#laptop-3d-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.skills-3d-label {
+    position: absolute;
+    left: 20px;
+    bottom: 17px;
+    color: #718078;
+    font: 9px var(--mono);
+    letter-spacing: 1.4px;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .skills-3d-stage {
+        height: 210px;
+        margin: -12px 0 25px;
+    }
+}
+
+@media(max-width: 950px) {
+    .about-grid {
+        gap: 40px;
+    }
+
+    .fitspace-details {
+        gap: 30px;
+    }
+
+    .fit-preview-orb {
+        opacity: .5;
+    }
+}
+
+@media(max-width: 700px) {
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .navbar {
+        height: 70px;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 24px;
+        background: rgba(5,8,7,.98);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links .nav-cta {
+        text-align: center;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        min-height: 100svh;
+    }
+
+    .hero h1 {
+        font-size: clamp(49px, 12vw, 76px);
+        letter-spacing: -3px;
+    }
+
+    .hero-subtitle {
+        font-size: 13px;
+    }
+
+    .hero-meta {
+        bottom: 22px;
+        font-size: 8px;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .section-title {
+        font-size: 43px;
+        letter-spacing: -1.5px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-visual {
+        min-height: 290px;
+    }
+
+    .skills-header,
+    .fitspace-heading {
+        display: block;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card {
+        min-height: auto;
+    }
+
+    .project-status {
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .fitspace-card {
+        padding: 13px;
+    }
+
+    .fitspace-preview {
+        min-height: 350px;
+        padding: 10px;
+    }
+
+    .fit-preview-content {
+        padding: 22px 15px;
+    }
+
+    .fit-preview-links {
+        display: none;
+    }
+
+    .fit-preview-nav {
+        margin-bottom: 32px;
+    }
+
+    .fit-preview-orb {
+        width: 145px;
+        height: 145px;
+        right: -25px;
+        top: 23%;
+        opacity: .35;
+    }
+
+    .fit-preview-cards {
+        gap: 5px;
+    }
+
+    .fit-preview-card {
+        padding: 8px;
+        min-height: 65px;
+    }
+
+    .fit-preview-card p {
+        font-size: 8px;
+    }
+
+    .fitspace-details {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px 7px 10px;
+    }
+
+    .future-projects {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .direction-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .direction-card {
+        padding: 18px;
+        min-height: 145px;
+    }
+
+    .contact-box {
+        padding: 43px 24px;
+    }
+
+    .contact-box h2 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .contact-orbit {
+        right: -240px;
+        opacity: .5;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(max-width: 390px) {
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .direction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .fit-preview-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fit-preview-card:last-child {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* REQUEST FORM + MESSENGER MODAL */
+.request-form {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin-top: 38px;
+    padding: 26px;
+    border: 1px solid rgba(0,255,136,.18);
+    border-radius: 7px;
+    background: rgba(3,12,8,.48);
+    backdrop-filter: blur(14px);
+}
+.request-form h3 {
+    margin-bottom: 20px;
+    color: var(--white);
+    font: 600 21px var(--heading);
+}
+.request-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.request-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.request-field.full { grid-column: 1 / -1; }
+.request-field label { color: #b6c8bd; font: 10px var(--mono); letter-spacing: .7px; }
+.request-field input, .request-field select, .request-field textarea {
+    width: 100%; min-height: 46px; padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,.12); border-radius: 4px;
+    outline: none; background: rgba(255,255,255,.035); color: var(--white);
+    font: 12px var(--body); transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.request-field textarea { min-height: 112px; resize: vertical; line-height: 1.7; }
+.request-field select { color-scheme: dark; }
+.request-field input::placeholder, .request-field textarea::placeholder { color: #718078; }
+.request-field input:focus, .request-field select:focus, .request-field textarea:focus {
+    border-color: rgba(0,255,136,.65); box-shadow: 0 0 0 3px rgba(0,255,136,.08);
+}
+.request-field .field-error { border-color: #ff6b79 !important; box-shadow: 0 0 0 3px rgba(255,107,121,.09) !important; }
+.field-hint { min-height: 14px; color: #ff8791; font-size: 10px; }
+.request-submit { margin-top: 17px; border: 0; }
+.request-form-note { margin-top: 12px; color: #718078; font-size: 10px; line-height: 1.7; }
+
+.messenger-modal {
+    position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
+    padding: 20px; background: rgba(0,5,3,.78); backdrop-filter: blur(12px);
+    opacity: 0; visibility: hidden; transition: opacity .28s, visibility .28s;
+}
+.messenger-modal.open { opacity: 1; visibility: visible; }
+.messenger-dialog {
+    position: relative; width: min(590px, 100%); max-height: min(88vh, 850px); overflow-y: auto;
+    padding: 34px; border: 1px solid rgba(0,255,136,.25); border-radius: 9px;
+    background: radial-gradient(ellipse at 100% 0%, rgba(0,255,136,.10), transparent 48%), #09120d;
+    box-shadow: 0 25px 100px rgba(0,0,0,.6), 0 0 45px rgba(0,255,136,.06);
+    transform: translateY(18px) scale(.98); transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.messenger-modal.open .messenger-dialog { transform: translateY(0) scale(1); }
+.modal-close {
+    position: absolute; top: 13px; right: 15px; width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,.12); border-radius: 4px;
+    background: rgba(255,255,255,.04); color: #dce8df; font-size: 22px; cursor: pointer;
+    transition: .2s;
+}
+.modal-close:hover { color: var(--green); border-color: var(--green); }
+.modal-kicker { color: var(--green); font: 10px var(--mono); letter-spacing: 1.8px; margin-bottom: 13px; }
+.messenger-dialog h3 { max-width: 440px; padding-right: 22px; font: 600 clamp(25px, 5vw, 34px)/1.15 var(--heading); }
+.modal-description { margin-top: 13px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.messenger-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.messenger-link {
+    display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px;
+    padding: 13px; border-radius: 5px; font-size: 12px; font-weight: 600;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.messenger-link:hover { transform: translateY(-3px); }
+.messenger-link.telegram { color: #06120d; background: var(--green); box-shadow: 0 0 25px rgba(0,255,136,.13); }
+.messenger-link.telegram:hover { box-shadow: 0 0 30px rgba(0,255,136,.28); }
+.messenger-link.vk { color: #dfffee; border: 1px solid rgba(0,255,136,.35); background: rgba(0,255,136,.07); }
+.messenger-link.vk:hover { border-color: var(--green); }
+.messenger-link svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.preview-heading { margin: 25px 0 9px; color: #a9b9af; font: 10px var(--mono); letter-spacing: 1px; }
+.request-preview {
+    max-height: 190px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+    padding: 15px; border: 1px solid rgba(255,255,255,.09); border-radius: 5px;
+    background: rgba(0,0,0,.22); color: #c1d0c7; font: 11px/1.8 var(--mono);
+}
+.modal-copy { margin-top: 12px; padding: 10px 14px; font-size: 10px; }
+.modal-footnote { margin-top: 13px; color: #718078; font-size: 10px; line-height: 1.65; }
+body.modal-open { overflow: hidden; }
+
+@media(max-width:700px) {
+    .request-form { padding: 19px; }
+    .request-grid, .messenger-options { grid-template-columns: 1fr; }
+    .request-field.full { grid-column: auto; }
+    .messenger-dialog { padding: 28px 20px 22px; }
+}
+
+
+/* PRICING / SERVICE RATES */
+.pricing-section {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 42px 0 0;
+}
+.pricing-heading { margin-bottom: 20px; }
+.pricing-heading h3 {
+    color: var(--white);
+    font: 600 clamp(23px, 3vw, 30px)/1.2 var(--heading);
+    margin: 0 0 9px;
+}
+.pricing-heading p { max-width: 620px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.pricing-columns { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+.pricing-panel {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid rgba(0,255,136,.16);
+    border-radius: 7px;
+    background: linear-gradient(145deg, rgba(10,25,17,.82), rgba(4,11,8,.7));
+}
+.pricing-panel h4 {
+    margin: 0 0 14px;
+    color: var(--green);
+    font: 11px var(--mono);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+.price-list { display: grid; gap: 0; }
+.price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    color: #c4d0c8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.price-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.price-row strong {
+    flex: 0 0 auto;
+    color: #f2fff7;
+    font: 600 12px var(--mono);
+    white-space: nowrap;
+}
+.pricing-terms {
+    margin-top: 16px;
+    padding: 20px 22px;
+    border: 1px solid rgba(0,255,136,.2);
+    border-radius: 7px;
+    background: rgba(0,255,136,.045);
+}
+.pricing-terms h4 {
+    margin: 0 0 12px;
+    color: var(--white);
+    font: 600 16px var(--heading);
+}
+.pricing-terms ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
+.pricing-terms li {
+    position: relative;
+    padding-left: 15px;
+    color: #b7c6bd;
+    font-size: 11px;
+    line-height: 1.7;
+}
+.pricing-terms li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: .65em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 9px rgba(0,255,136,.55);
+}
+.pricing-terms-note { margin-top: 12px; color: #82948a; font-size: 11px; line-height: 1.7; }
+@media(max-width:700px) {
+    .pricing-columns { grid-template-columns: 1fr; }
+    .pricing-panel { padding: 18px; }
+    .pricing-terms { padding: 18px; }
+    .pricing-terms ul { grid-template-columns: 1fr; gap: 7px; }
+    .price-row { font-size: 11px; gap: 10px; }
+    .price-row strong { font-size: 11px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="#home" class="logo">S<span>.</span>P</a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#about">Обо мне</a>
+            <a href="#skills">Навыки</a>
+            <a href="#fitspace">FitSpace</a>
+            <a href="#directions">Развитие</a>
+            <a href="#contact" class="nav-cta">Связаться ↗</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    </div>
+</header>
+
+<main>
+
+<!-- 01 HERO -->
+
+<section class="hero" id="home">
+    <canvas id="three-canvas"></canvas>
+
+    <div class="container hero-content">
+        <div class="hero-status">
+            <span class="status-dot"></span>
+            WEB DEVELOPER / BUILDING DIGITAL PRODUCTS
+        </div>
+
+        <h1>
+            СЕМЁН<br>
+            <span class="outline">ПРОХОРОВ.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Начинающий <strong>веб-разработчик</strong>.
+            Создаю современные интерфейсы, превращаю идеи
+            в работающие демонстрационные проекты и развиваюсь
+            в создании цифровых продуктов.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#skills" class="btn btn-primary">
+                Мои навыки <span>↗</span>
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Связаться со мной
+            </a>
+        </div>
+
+</section>
+
+<!-- 02 ABOUT -->
+
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-label reveal">02 / ОБО МНЕ И МОИХ ЦЕЛЯХ</div>
+
+        <div class="about-grid">
+
+            <div class="reveal">
+                <h2 class="section-title">
+                    Практика<br>
+                    вместо сухой<br>
+                    <span class="green">теории.</span>
+                </h2>
+
+                <div class="about-text">
+                    <p>
+                        Я <strong>Семён Прохоров</strong> — начинающий
+                        веб-разработчик, создатель цифровых продуктов
+                        и современных интерфейсов.
+                    </p>
+
+                    <p>
+                        Мне важно не просто изучать технологии,
+                        а сразу применять знания на практике.
+                        Я экспериментирую с HTML, CSS и JavaScript,
+                        создаю демонстрационные проекты и постепенно
+                        расширяю свои технические возможности.
+                    </p>
+
+                    <p>
+                        В разработке использую ChatGPT и Google Gemini
+                        как инструменты обучения и ускорения работы:
+                        для поиска решений, проектирования интерфейсов,
+                        улучшения кода и отладки ошибок.
+                        При этом ИИ дополняет мою работу, а не заменяет её.
+                    </p>
+
+                    <p>
+                        Сейчас моя цель — сформировать качественное портфолио,
+                        получить практический опыт и постепенно перейти
+                        от демонстрационных работ к первым коммерческим заказам.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="about-visual">
+                    <div class="visual-code">IDENTITY / SEMYON PROKHOROV</div>
+                    <canvas class="about-3d-canvas" id="about-3d-canvas" aria-label="Объёмный круглый медальон с надписью SP"></canvas>
+                    <div class="visual-caption">
+                        <span>CREATIVE DEVELOPMENT</span>
+                        <span>001 — 2026</span>
+                    </div>
+                </div>
+
+                <div class="goals">
+                    <div class="goal">
+                        <i></i>
+                        Развивать навыки веб-разработки
+                    </div>
+                    <div class="goal">
+                        <i></i>
+                        Создавать реальные демонстрационные проекты
+                    </div>
+                    <div class="goal">
+                        <i></i>
+                        Формировать сильное портфолио
+                    </div>
+                    <div class="goal">
+                        <i></i>
+                        Подготовиться к первым заказам
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 03 SKILLS -->
+
+<section class="section skills-section" id="skills">
+    <div class="container">
+
+        <div class="skills-header">
+            <div>
+                <div class="section-label reveal">03 / НАВЫКИ И ИНСТРУМЕНТЫ</div>
+                <h2 class="section-title reveal">
+                    Мой рабочий<br>
+                    <span class="green">инструментарий.</span>
+                </h2>
+            </div>
+
+            <p class="section-description reveal">
+                Основные инструменты, с которыми я создаю
+                структуру, дизайн и функциональность своих проектов.
+            </p>
+        </div>
+
+        <div class="skills-3d-stage reveal">
+            <canvas id="laptop-3d-canvas" aria-label="Объёмная 3D-модель ноутбука"></canvas>
+            <div class="skills-3d-label">DIGITAL WORKSPACE / 3D MODEL</div>
+        </div>
+
+        <div class="skills-grid">
+
+            <article class="skill-card spotlight reveal">
+                <div class="skill-icon">&lt;/&gt;</div>
+                <h3>HTML</h3>
+
+                <p>
+                    Создаю основу веб-страниц и организую контент.
+                    Работаю с заголовками, секциями, карточками,
+                    списками, формами и семантической разметкой.
+                </p>
+
+                <div class="skill-tags">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">STRUCTURE</span>
+                    <span class="tag">SEMANTICS</span>
+                    <span class="tag">FORMS</span>
+                </div>
+            </article>
+
+            <article class="skill-card spotlight reveal">
+                <div class="skill-icon">#</div>
+                <h3>CSS</h3>
+
+                <p>
+                    Отвечаю за визуальную составляющую интерфейсов:
+                    цветовые схемы, градиенты, адаптивные сетки,
+                    панели, кнопки, анимации и визуальные эффекты.
+                </p>
+
+                <div class="skill-tags">
+                    <span class="tag">FLEXBOX</span>
+                    <span class="tag">GRID</span>
+                    <span class="tag">GRADIENTS</span>
+                    <span class="tag">ANIMATIONS</span>
+                </div>
+            </article>
+
+            <article class="skill-card spotlight reveal">
+                <div class="skill-icon">JS</div>
+                <h3>JavaScript</h3>
+
+                <p>
+                    Добавляю функциональность и интерактивность:
+                    обрабатываю действия пользователя, управляю
+                    динамическим поведением элементов и логикой интерфейса.
+                </p>
+
+                <div class="skill-tags">
+                    <span class="tag">JAVASCRIPT</span>
+                    <span class="tag">DOM</span>
+                    <span class="tag">EVENTS</span>
+                    <span class="tag">LOGIC</span>
+                </div>
+            </article>
+
+            <article class="skill-card spotlight reveal">
+                <div class="skill-icon">AI</div>
+                <h3>AI-Workflow</h3>
+
+                <p>
+                    Использую ChatGPT и Google Gemini как помощников
+                    в разработке: ускоряю написание и улучшение кода,
+                    ищу технические решения, проектирую интерфейсы
+                    и разбираюсь с ошибками.
+                </p>
+
+                <div class="skill-tags">
+                    <span class="tag">CHATGPT</span>
+                    <span class="tag">GOOGLE GEMINI</span>
+                    <span class="tag">DEBUGGING</span>
+                    <span class="tag">PLANNING</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- 04 FITSPACE -->
+
+<section class="section fitspace-section" id="fitspace">
+    <div class="container">
+
+        <div class="fitspace-heading">
+            <div>
+                <div class="section-label reveal">04 / ГЛАВНЫЙ ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ</div>
+                <h2 class="section-title reveal">
+                    От идеи<br>
+                    <span class="green">до интерфейса.</span>
+                </h2>
+            </div>
+
+            <div class="project-status reveal">
+                DEMO PROJECT / 001
+            </div>
+        </div>
+
+        <article class="fitspace-card spotlight reveal">
+
+            <div class="fitspace-preview">
+
+                <div class="fit-preview-orb"></div>
+
+                <div class="preview-browser">
+                    <div class="browser-bar">
+                        <span class="browser-dot"></span>
+                        <span class="browser-dot"></span>
+                        <span class="browser-dot"></span>
+                        <span class="browser-address">fitspace / home</span>
+                    </div>
+
+                    <div class="fit-preview-content">
+
+                        <div class="fit-preview-nav">
+                            <div class="fit-preview-logo">
+                                Fit<span>Space.</span>
+                            </div>
+
+                            <div class="fit-preview-links">
+                                <span>Главная</span>
+                                <span>Направления</span>
+                                <span>О клубе</span>
+                                <span>FAQ</span>
+                            </div>
+                        </div>
+
+                        <div class="fit-preview-hero">
+                            <small>YOUR FITNESS SPACE</small>
+
+                            <h3>
+                                ТВОЯ НОВАЯ<br>
+                                <span style="color:#00ff88">ТОЧКА РОСТА.</span>
+                            </h3>
+
+                            <p>
+                                Демонстрация современного сайта
+                                фитнес-клуба с интерактивными элементами.
+                            </p>
+
+                            <span class="fit-preview-button">
+                                ОСТАВИТЬ ЗАЯВКУ ↗
+                            </span>
+                        </div>
+
+                        <div class="fit-preview-cards">
+                            <div class="fit-preview-card">
+                                <span>01 / FITNESS</span>
+                                <p>Тренировки</p>
+                            </div>
+
+                            <div class="fit-preview-card">
+                                <span>02 / POWER</span>
+                                <p>Силовые направления</p>
+                            </div>
+
+                            <div class="fit-preview-card">
+                                <span>03 / ACTIVE</span>
+                                <p>Активный образ жизни</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="fitspace-details">
+
+                <div>
+                    <div class="section-label">PROJECT / FITSPACE</div>
+
+                    <h3>FitSpace<span class="green">.</span></h3>
+
+                    <p>
+                        Демонстрационный сайт фитнес-клуба,
+                        созданный для практического применения
+                        навыков веб-разработки и визуального дизайна.
+                    </p>
+
+                    <p style="margin-top:13px">
+                        В проекте я экспериментирую с изумрудно-зелёной
+                        цветовой гаммой, градиентами, CSS-графикой,
+                        анимациями и структурой пользовательского интерфейса.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JAVASCRIPT</span>
+                        <span class="tag">CHATGPT</span>
+                        <span class="tag">GEMINI</span>
+                    </div>
+
+                    <div class="project-note">
+                        <span>●</span>
+                        ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ, НЕ КОММЕРЧЕСКИЙ ЗАКАЗ
+                    </div>
+
+                    <a class="btn btn-primary" href="https://expmen67.github.io/fitspace/" target="_blank" rel="noopener noreferrer" style="margin-top:22px">
+                        Открыть проект FitSpace <span>↗</span>
+                    </a>
+                </div>
+
+                <div>
+                    <h3>Что реализовано</h3>
+
+                    <div class="feature-list">
+                        <div class="feature">
+                            <span>01</span>
+                            Современная структура сайта
+                        </div>
+
+                        <div class="feature">
+                            <span>02</span>
+                            Изумрудно-зелёная цветовая гамма
+                        </div>
+
+                        <div class="feature">
+                            <span>03</span>
+                            Градиенты и CSS-графика
+                        </div>
+
+                        <div class="feature">
+                            <span>04</span>
+                            Анимационные элементы интерфейса
+                        </div>
+
+                        <div class="feature">
+                            <span>05</span>
+                            Карточки направлений тренировок
+                        </div>
+
+                        <div class="feature">
+                            <span>06</span>
+                            FAQ — раздел частых вопросов
+                        </div>
+
+                        <div class="feature">
+                            <span>07</span>
+                            Демонстрационная форма заявки
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- 05 DIRECTIONS -->
+
+<section class="section directions-section" id="directions">
+    <div class="container">
+
+        <div class="section-label reveal">05 / НАПРАВЛЕНИЯ РАЗВИТИЯ</div>
+
+        <h2 class="section-title reveal">
+            Технологии,<br>
+            которые <span class="green">интересны.</span>
+        </h2>
+
+        <p class="section-description reveal">
+            Направления, в которых я хочу развиваться,
+            экспериментировать и создавать новые продукты.
+        </p>
+
+        <div class="direction-grid">
+
+            <article class="direction-card spotlight reveal">
+                <span class="direction-icon">◈</span>
+                <h3>Веб-приложения</h3>
+                <p>Сайты и интерактивные веб-продукты.</p>
+            </article>
+
+            <article class="direction-card spotlight reveal">
+                <span class="direction-icon">✳</span>
+                <h3>Telegram-боты</h3>
+                <p>Боты и полезные инструменты для пользователей.</p>
+            </article>
+
+            <article class="direction-card spotlight reveal">
+                <span class="direction-icon">▣</span>
+                <h3>Windows-программы</h3>
+                <p>Самостоятельные настольные приложения.</p>
+            </article>
+
+            <article class="direction-card spotlight reveal">
+                <span class="direction-icon">⌘</span>
+                <h3>ИИ-ассистенты</h3>
+                <p>Интеллектуальные помощники и цифровые системы.</p>
+            </article>
+
+            <article class="direction-card spotlight reveal">
+                <span class="direction-icon">△</span>
+                <h3>Игры и интерактив</h3>
+                <p>Игровые механики и интерактивные проекты.</p>
+            </article>
+
+            <article class="direction-card spotlight reveal">
+                <span class="direction-icon">⚙</span>
+                <h3>Автоматизация</h3>
+                <p>Скрипты и инструменты для повседневных задач.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- 06 CONTACTS -->
+
+<section class="section" id="contact">
+    <div class="container">
+
+        <div class="contact-box reveal">
+
+            <div class="contact-orbit"></div>
+
+            <div class="section-label">06 / КОНТАКТЫ</div>
+
+            <h2>
+                Давайте создадим<br>
+                что-то <span class="green">интересное.</span>
+            </h2>
+
+            <p>
+                Открыт к общению, новым знакомствам,
+                обмену идеями и обсуждению интересных проектов.
+                Буду рад познакомиться!
+            </p>
+
+            <section class="pricing-section" aria-labelledby="pricingTitle">
+                <div class="pricing-heading">
+                    <div class="section-label">УСЛУГИ И СТОИМОСТЬ</div>
+                    <h3 id="pricingTitle">Цены на разработку<span class="green">.</span></h3>
+                    <p>Ориентировочная начальная стоимость. Итоговая цена зависит от сложности, объёма и требований проекта — точную оценку согласуем до начала работы.</p>
+                </div>
+
+                <div class="pricing-columns">
+                    <div class="pricing-panel">
+                        <h4>Основные услуги</h4>
+                        <div class="price-list">
+                            <div class="price-row"><span>Веб-приложения</span><strong>от 1 000 ₽</strong></div>
+                            <div class="price-row"><span>Telegram-боты</span><strong>от 500 ₽</strong></div>
+                            <div class="price-row"><span>Windows-программы</span><strong>от 4 000 ₽</strong></div>
+                            <div class="price-row"><span>ИИ-ассистенты</span><strong>от 3 500 ₽</strong></div>
+                            <div class="price-row"><span>Игры и интерактив</span><strong>от 2 000 ₽</strong></div>
+                            <div class="price-row"><span>Автоматизация и скрипты</span><strong>от 500 ₽</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="pricing-panel">
+                        <h4>Дополнительные услуги</h4>
+                        <div class="price-list">
+                            <div class="price-row"><span>Небольшая правка</span><strong>до 300 ₽</strong></div>
+                            <div class="price-row"><span>Добавление функций</span><strong>до 500 ₽</strong></div>
+                            <div class="price-row"><span>Изменение дизайна</span><strong>до 1 500 ₽</strong></div>
+                            <div class="price-row"><span>Исправление ошибок</span><strong>до 700 ₽</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pricing-terms">
+                    <h4>Условия бесплатных доработок</h4>
+                    <p class="pricing-terms-intro">Бесплатные доработки доступны только клиентам, которые уже заказали у меня сайт или другой проект.</p>
+                    <ul>
+                        <li>Небольшие правки в рамках заказанного проекта.</li>
+                        <li>Добавление функций, предусмотренных первоначальным заданием.</li>
+                        <li>Исправление ошибок в заказанном проекте.</li>
+                    </ul>
+                    <p class="pricing-terms-note">Новые крупные функции и дополнительные задачи, не входившие в первоначальное задание, оцениваются отдельно.</p>
+                </div>
+            </section>
+
+            <form class="request-form" id="requestForm" novalidate>
+                <h3>Расскажите о своей идее<span class="green">.</span></h3>
+                <div class="request-grid">
+                    <div class="request-field">
+                        <label for="requestName">ВАШЕ ИМЯ *</label>
+                        <input id="requestName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться?" required>
+                        <span class="field-hint" id="nameHint" aria-live="polite"></span>
+                    </div>
+                    <div class="request-field">
+                        <label for="requestType">ТИП ПРОЕКТА</label>
+                        <select id="requestType" name="type">
+                            <option>Сайт / Веб-приложение</option>
+                            <option>Telegram-бот</option>
+                            <option>Программа / Автоматизация</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    <div class="request-field full">
+                        <label for="requestDescription">КРАТКОЕ ОПИСАНИЕ ЗАДАЧИ *</label>
+                        <textarea id="requestDescription" name="description" placeholder="Опишите, что хотите создать и какие задачи должен решать проект..." required></textarea>
+                        <span class="field-hint" id="descriptionHint" aria-live="polite"></span>
+                    </div>
+                    <div class="request-field full">
+                        <label for="requestContact">КОНТАКТ ДЛЯ ОБРАТНОЙ СВЯЗИ (НЕОБЯЗАТЕЛЬНО)</label>
+                        <input id="requestContact" name="contact" type="text" placeholder="Telegram, VK или другой удобный способ">
+                    </div>
+                </div>
+                <button class="btn btn-primary request-submit" type="submit">Отправить заявку <span>↗</span></button>
+                <p class="request-form-note">После проверки данных можно будет выбрать мессенджер. Заявка не отправляется автоматически — перед отправкой вы сможете проверить сообщение.</p>
+            </form>
+
+            <div class="contact-actions">
+
+                <a href="https://t.me/bog_program"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary">
+                    Telegram ↗
+                </a>
+
+                <a href="https://vk.com/id1110607899"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline">
+                    ВКонтакте ↗
+                </a>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div class="footer-copy">
+            © 2026 Семён Прохоров. Все права защищены.
+        </div>
+
+        <div class="footer-brand">
+            BUILT WITH <span>HTML / CSS / JS</span>
+        </div>
+    </div>
+</footer>
+
+<div class="messenger-modal" id="messengerModal" aria-hidden="true">
+    <div class="messenger-dialog" role="dialog" aria-modal="true" aria-labelledby="messengerTitle">
+        <button class="modal-close" id="closeMessengerModal" type="button" aria-label="Закрыть">×</button>
+        <div class="modal-kicker">REQUEST / READY TO SEND</div>
+        <h3 id="messengerTitle">Куда удобнее отправить заявку?</h3>
+        <p class="modal-description">Сообщение уже сформировано — останется только нажать «Отправить».</p>
+        <div class="messenger-options">
+            <a class="messenger-link telegram" id="sendTelegram" href="https://t.me/bog_program" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1.1 12c-1.1-.3-1.1-1 .2-1.5L20.4 3c.9-.3 1.6.2 1.3 1.3Z"/></svg>
+                Продолжить в Telegram
+            </a>
+            <a class="messenger-link vk" id="sendVK" href="https://vk.me/id1110607899" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1 18.5c-6.9 0-10.8-4.7-11-12.5h3.5c.1 5.7 2.6 8.1 4.5 8.6V6h3.3v4.9c1.9-.2 3.9-2.4 4.6-4.9h3.3c-.5 3.1-2.7 5.3-4.2 6.2 1.5.7 4 2.7 4.9 6.3h-3.7c-.7-2.4-2.5-4.2-4.9-4.4v4.4h-.3Z"/></svg>
+                Продолжить во ВКонтакте
+            </a>
+        </div>
+        <div class="preview-heading">ПРЕДПРОСМОТР СООБЩЕНИЯ</div>
+        <pre class="request-preview" id="requestPreview"></pre>
+        <button class="copy-button modal-copy" id="copyRequest" type="button">⧉ Просто скопировать текст заявки</button>
+        <p class="modal-footnote">Мессенджер откроется в новой вкладке. Перед отправкой проверьте, что текст корректно подставился; если нет — воспользуйтесь копированием.</p>
+    </div>
+</div>
+
+
+<!-- THREE.JS AND GSAP -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm"
+  }
+}
+</script>
+
+<script type="module">
+
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { FontLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/FontLoader.js';
+import { TextGeometry } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/TextGeometry.js';
+
+import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm';
+
+import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+
+    menuToggle.textContent =
+        navLinks.classList.contains('open') ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.textContent = '☰';
+    });
+});
+
+/* REVEAL */
+
+const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('visible');
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: .12
+});
+
+document.documentElement.classList.add('js-reveal-ready');
+
+document.querySelectorAll('.reveal').forEach(element => {
+    revealObserver.observe(element);
+});
+
+/* HERO ANIMATION */
+
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+if (!reducedMotion) {
+
+    gsap.from('.hero-status', {
+        y: 20,
+        opacity: 0,
+        duration: .9,
+        delay: .15,
+        ease: 'power3.out'
+    });
+
+    gsap.from('.hero h1', {
+        y: 65,
+        opacity: 0,
+        duration: 1.2,
+        delay: .3,
+        ease: 'power4.out'
+    });
+
+    gsap.from('.hero-subtitle, .hero-actions', {
+        y: 25,
+        opacity: 0,
+        duration: .9,
+        delay: .75,
+        stagger: .15,
+        ease: 'power3.out'
+    });
+
+}
+
+/* SPOTLIGHT CARDS */
+
+const spotlightCards = document.querySelectorAll('.spotlight');
+
+spotlightCards.forEach(card => {
+
+    card.addEventListener('pointermove', event => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+    });
+
+});
+
+/* THREE.JS DEVELOPER COIN + SCROLL-DRIVEN TRANSFORMATION */
+const canvas = document.getElementById('three-canvas');
+const mobile = window.matchMedia('(max-width: 700px)').matches;
+const coinMobile = window.matchMedia('(max-width: 767px)').matches;
+let coinRenderer;
+let coinScene;
+let coinCamera;
+let coin;
+let coinParticles;
+let coinAnimationId = 0;
+let coinVisible = true;
+let coinScrollProgress = 0;
+let coinMouseX = 0;
+let coinMouseY = 0;
+let coinTargetX = 0;
+let coinTargetY = 0;
+let coinBaseScale = coinMobile ? 0.43 : 1;
+let coinScrollTrigger = null;
+
+function clamp01(value) { return Math.max(0, Math.min(1, value)); }
+function smoothRange(value, from, to) {
+    const x = clamp01((value - from) / (to - from));
+    return x * x * (3 - 2 * x);
+}
+
+function makeCoinFaceTexture() {
+    const size = 1024;
+    const faceCanvas = document.createElement('canvas');
+    faceCanvas.width = size;
+    faceCanvas.height = size;
+    const ctx = faceCanvas.getContext('2d');
+
+    const gradient = ctx.createRadialGradient(512, 430, 80, 512, 512, 520);
+    gradient.addColorStop(0, '#173b29');
+    gradient.addColorStop(.58, '#0b2117');
+    gradient.addColorStop(1, '#040a07');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = 'rgba(0,255,136,.52)';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(512, 512, 466, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(180,255,215,.18)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(512, 512, 420, 0, Math.PI * 2); ctx.stroke();
+
+    for (let i = 0; i < 96; i++) {
+        const a = i / 96 * Math.PI * 2;
+        const major = i % 8 === 0;
+        const r1 = major ? 424 : 438;
+        const r2 = 456;
+        ctx.strokeStyle = major ? 'rgba(0,255,136,.9)' : 'rgba(150,210,175,.35)';
+        ctx.lineWidth = major ? 5 : 2;
+        ctx.beginPath();
+        ctx.moveTo(512 + Math.cos(a) * r1, 512 + Math.sin(a) * r1);
+        ctx.lineTo(512 + Math.cos(a) * r2, 512 + Math.sin(a) * r2);
+        ctx.stroke();
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(0,255,136,.92)';
+    ctx.font = '600 205px Arial, sans-serif';
+    ctx.shadowColor = 'rgba(0,255,136,.55)';
+    ctx.shadowBlur = 34;
+    ctx.fillText('</>', 512, 510);
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = 'rgba(183,220,197,.72)';
+    ctx.font = '600 25px monospace';
+    ctx.letterSpacing = '7px';
+    ctx.fillText('SEMYON PROKHOROV  /  DIGITAL MAKER', 512, 170);
+    ctx.fillStyle = 'rgba(0,255,136,.8)';
+    ctx.font = '600 23px monospace';
+    ctx.fillText('CODE  •  CREATE  •  DEVELOP', 512, 835);
+    ctx.fillStyle = 'rgba(183,220,197,.58)';
+    ctx.font = '20px monospace';
+    ctx.fillText('001  —  2026', 512, 885);
+
+    const texture = new THREE.CanvasTexture(faceCanvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    return texture;
+}
+
+function screenToCoinWorld(x, y) {
+    const distance = coinCamera.position.z;
+    const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(coinCamera.fov * .5)) * distance;
+    const visibleWidth = visibleHeight * coinCamera.aspect;
+    return {
+        x: (x / window.innerWidth - .5) * visibleWidth,
+        y: (.5 - y / window.innerHeight) * visibleHeight
+    };
+}
+
+try {
+    coinScene = new THREE.Scene();
+    coinCamera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, .1, 100);
+    coinCamera.position.set(0, 0, 12);
+
+    coinRenderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: !mobile,
+        powerPreference: 'high-performance'
+    });
+    coinRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.6));
+    coinRenderer.setSize(window.innerWidth, window.innerHeight);
+    coinRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    coinRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    coinRenderer.toneMappingExposure = 1.18;
+
+    coinScene.add(new THREE.AmbientLight(0x9ac9aa, 1.05));
+    const coinKeyLight = new THREE.DirectionalLight(0xe4ffed, 3.1);
+    coinKeyLight.position.set(-3, 5, 7);
+    const coinGreenLight = new THREE.PointLight(0x00ff88, 24, 10);
+    coinGreenLight.position.set(2.5, 1.5, 3.5);
+    const coinRimLight = new THREE.PointLight(0x10b981, 18, 12);
+    coinRimLight.position.set(-3, -2, -1);
+    coinScene.add(coinKeyLight, coinGreenLight, coinRimLight);
+
+    coin = new THREE.Group();
+    const sideMaterial = new THREE.MeshStandardMaterial({
+        color: 0x18251e, metalness: .96, roughness: .28
+    });
+    const faceMaterial = new THREE.MeshPhysicalMaterial({
+        map: makeCoinFaceTexture(), color: 0xffffff,
+        metalness: .48, roughness: .3, clearcoat: 1, clearcoatRoughness: .18,
+        emissive: 0x062b18, emissiveIntensity: .28
+    });
+    const bodyGeometry = new THREE.CylinderGeometry(1.52, 1.52, .24, 160, 1, false);
+    const body = new THREE.Mesh(bodyGeometry, [sideMaterial, faceMaterial, faceMaterial]);
+    body.rotation.x = Math.PI / 2;
+    coin.add(body);
+
+    const edgeRibMaterial = new THREE.MeshStandardMaterial({
+        color: 0x648b70, metalness: 1, roughness: .24,
+        emissive: 0x06351f, emissiveIntensity: .22
+    });
+    const ribGeometry = new THREE.BoxGeometry(.035, .045, .205);
+    for (let i = 0; i < 112; i++) {
+        const angle = i / 112 * Math.PI * 2;
+        const rib = new THREE.Mesh(ribGeometry, edgeRibMaterial);
+        rib.position.set(Math.cos(angle) * 1.515, Math.sin(angle) * 1.515, 0);
+        rib.rotation.z = angle;
+        coin.add(rib);
+    }
+
+    const outerRimMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x0b8d51, metalness: .92, roughness: .2,
+        clearcoat: 1, emissive: 0x004b2b, emissiveIntensity: .62
+    });
+    const outerRim = new THREE.Mesh(new THREE.TorusGeometry(1.49, .055, 16, 160), outerRimMaterial);
+    outerRim.position.z = .135;
+    coin.add(outerRim);
+    const innerRim = new THREE.Mesh(
+        new THREE.TorusGeometry(1.34, .012, 8, 144),
+        new THREE.MeshBasicMaterial({ color: 0x00ff88, transparent: true, opacity: .55 })
+    );
+    innerRim.position.z = .137;
+    coin.add(innerRim);
+
+    /* Small radial engraving marks on the face. */
+    const markMaterial = new THREE.MeshBasicMaterial({ color: 0x58d995, transparent: true, opacity: .58 });
+    const markGeometry = new THREE.BoxGeometry(.012, .075, .006);
+    for (let i = 0; i < 48; i++) {
+        const angle = i / 48 * Math.PI * 2;
+        const mark = new THREE.Mesh(markGeometry, markMaterial);
+        mark.position.set(Math.cos(angle) * 1.23, Math.sin(angle) * 1.23, .145);
+        mark.rotation.z = angle - Math.PI / 2;
+        coin.add(mark);
+    }
+
+    coin.rotation.set(.12, .38, -.08);
+    coinScene.add(coin);
+
+    /* Subtle dust field around the coin. */
+    const dustCount = mobile ? 90 : 230;
+    const dustPositions = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+        dustPositions[i * 3] = (Math.random() - .5) * 19;
+        dustPositions[i * 3 + 1] = (Math.random() - .5) * 12;
+        dustPositions[i * 3 + 2] = -2 - Math.random() * 7;
+    }
+    const dustGeometry = new THREE.BufferGeometry();
+    dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    coinParticles = new THREE.Points(dustGeometry, new THREE.PointsMaterial({
+        color: 0x37d98a, size: .018, transparent: true, opacity: .46,
+        sizeAttenuation: true
+    }));
+    coinScene.add(coinParticles);
+
+    function updateCoinRendererSize() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        coinCamera.aspect = width / height;
+        coinCamera.updateProjectionMatrix();
+        coinRenderer.setSize(width, height);
+        coinRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 768 ? 1 : 1.6));
+        coinBaseScale = width < 768 ? .43 : 1;
+        if (coinScrollTrigger) ScrollTrigger.refresh();
+    }
+
+    function getCoinStartPoint() {
+        const isSmall = window.innerWidth < 768;
+        return screenToCoinWorld(
+            window.innerWidth * (isSmall ? .79 : .72),
+            window.innerHeight * (isSmall ? .72 : .43)
+        );
+    }
+
+    function getAboutTargetPoint() {
+        const target = document.querySelector('.about-visual');
+        if (!target) return getCoinStartPoint();
+        const rect = target.getBoundingClientRect();
+        return screenToCoinWorld(rect.left + rect.width * .5, rect.top + rect.height * .5);
+    }
+
+    const aboutCanvas = document.getElementById('about-3d-canvas');
+    const aboutVisual = document.querySelector('.about-visual');
+
+    if (!reducedMotion && window.matchMedia('(min-width: 768px)').matches) {
+        coinScrollTrigger = ScrollTrigger.create({
+            trigger: '.hero',
+            start: 'top top',
+            endTrigger: '.about-visual',
+            end: 'center center',
+            scrub: 1.15,
+            invalidateOnRefresh: true,
+            onUpdate(self) {
+                coinScrollProgress = self.progress;
+                const reveal = smoothRange(self.progress, .91, .995);
+                if (aboutCanvas) aboutCanvas.style.opacity = String(reveal);
+                if (aboutVisual) aboutVisual.classList.toggle('sp-revealed', reveal > .98);
+            },
+            onRefresh(self) {
+                coinScrollProgress = self.progress;
+            }
+        });
+    } else if (!reducedMotion) {
+        /* Mobile: keep the coin small and away from copy; fade it out before the About section. */
+        ScrollTrigger.create({
+            trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .8,
+            onUpdate(self) { coinScrollProgress = self.progress; }
+        });
+        if (aboutVisual) {
+            ScrollTrigger.create({
+                trigger: aboutVisual, start: 'top 78%', end: 'center 55%', scrub: .7,
+                onUpdate(self) {
+                    const reveal = self.progress;
+                    if (aboutCanvas) aboutCanvas.style.opacity = String(reveal);
+                    aboutVisual.classList.toggle('sp-revealed', reveal > .96);
+                }
+            });
+        }
+    } else {
+        if (aboutCanvas) aboutCanvas.style.opacity = '1';
+        if (aboutVisual) aboutVisual.classList.add('sp-revealed');
+    }
+
+    if (!coinMobile && !reducedMotion) {
+        window.addEventListener('pointermove', event => {
+            coinTargetX = (event.clientX / window.innerWidth - .5) * .75;
+            coinTargetY = (event.clientY / window.innerHeight - .5) * .5;
+        }, { passive: true });
+    }
+
+    const coinClock = new THREE.Clock();
+    const coinHeroObserver = new IntersectionObserver(entries => {
+        coinVisible = entries[0].isIntersecting || coinScrollProgress > 0 && coinScrollProgress < 1;
+        if (coinVisible && !coinAnimationId) animateCoin();
+    }, { threshold: 0 });
+    coinHeroObserver.observe(document.querySelector('.hero'));
+
+    function animateCoin() {
+        if (document.hidden) { coinAnimationId = 0; return; }
+        coinAnimationId = requestAnimationFrame(animateCoin);
+        if (!coinVisible && coinScrollProgress >= 1) {
+            coinRenderer.render(coinScene, coinCamera);
+            return;
+        }
+
+        const time = reducedMotion ? 0 : coinClock.getElapsedTime();
+        coinMouseX += (coinTargetX - coinMouseX) * .035;
+        coinMouseY += (coinTargetY - coinMouseY) * .035;
+        const progress = clamp01(coinScrollProgress);
+        const startPoint = getCoinStartPoint();
+        const targetPoint = getAboutTargetPoint();
+        const travel = coinMobile ? 0 : progress;
+
+        coin.position.x = THREE.MathUtils.lerp(startPoint.x, targetPoint.x, travel);
+        coin.position.y = THREE.MathUtils.lerp(startPoint.y, targetPoint.y, travel);
+        coin.position.z = .15 + Math.sin(time * .65) * .06 - smoothRange(progress, .65, 1) * .18;
+
+        const mobileFade = coinMobile ? 1 - smoothRange(progress, .72, 1) : 1;
+        coin.scale.set(
+            coinBaseScale * (1 - smoothRange(progress, .72, 1) * .08),
+            coinBaseScale * (1 - smoothRange(progress, .72, 1) * .08),
+            coinBaseScale * (1 - smoothRange(progress, .72, 1) * .72)
+        );
+        coin.visible = mobileFade > .015 && progress < .999;
+        coin.rotation.y = .38 + progress * Math.PI * 2 + (1 - progress) * (Math.sin(time * .42) * .055 + coinMouseX * .16);
+        coin.rotation.x = .12 * (1 - progress) + Math.sin(time * .32) * .025 * (1 - progress) + coinMouseY * .06 * (1 - progress);
+        coin.rotation.z = -.08 * (1 - progress) + Math.sin(time * .28) * .018 * (1 - progress);
+        coinParticles.rotation.y = time * .012;
+        coinParticles.rotation.x = Math.sin(time * .1) * .025;
+
+        coinRenderer.render(coinScene, coinCamera);
+    }
+
+    function setCoinVisibility() {
+        coinVisible = !document.hidden && (coinScrollProgress < .999 || document.querySelector('.hero').getBoundingClientRect().bottom > 0);
+        if (coinVisible && !coinAnimationId) animateCoin();
+    }
+    window.addEventListener('resize', updateCoinRendererSize, { passive: true });
+    document.addEventListener('visibilitychange', setCoinVisibility);
+    updateCoinRendererSize();
+    animateCoin();
+
+} catch (error) {
+    console.error('Three.js coin initialization error:', error);
+    if (canvas) canvas.style.display = 'none';
+    const fallbackAboutCanvas = document.getElementById('about-3d-canvas');
+    if (fallbackAboutCanvas) fallbackAboutCanvas.style.opacity = '1';
+    const fallbackVisual = document.querySelector('.about-visual');
+    if (fallbackVisual) fallbackVisual.classList.add('sp-revealed');
+}
+
+
+/* ABOUT LETTER S + SKILLS LAPTOP — THREE.JS */
+function createSectionScene(canvas, cameraZ = 6, fov = 38) {
+    if (!canvas) return null;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 100);
+    camera.position.set(0, 0, cameraZ);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    const ambient = new THREE.AmbientLight(0x9bd9b2, 1.15);
+    const key = new THREE.DirectionalLight(0x00ff88, 3.2);
+    key.position.set(3, 4, 5);
+    const rim = new THREE.PointLight(0x10b981, 18, 12);
+    rim.position.set(-3, -1, 3);
+    scene.add(ambient, key, rim);
+    const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, rect.width);
+        const h = Math.max(1, rect.height);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5));
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+    return { scene, camera, renderer, observer };
+}
+
+function runSectionScene(canvas, setup, motion) {
+    const context = createSectionScene(canvas, setup.cameraZ, setup.fov);
+    if (!context) return;
+    const object = setup.build(context.scene);
+    const clock = new THREE.Clock();
+    let inView = false;
+    let raf = 0;
+    const visibilityObserver = new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+        if (inView && !raf) animate();
+    }, { threshold: 0.02 });
+    visibilityObserver.observe(canvas);
+    function animate() {
+        if (!inView || document.hidden) { raf = 0; return; }
+        raf = requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        if (!reducedMotion) motion(object, t);
+        context.renderer.render(context.scene, context.camera);
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && inView && !raf) animate();
+    });
+    if (reducedMotion) {
+        context.renderer.render(context.scene, context.camera);
+    }
+}
+
+/* 3D SP MEDALLION: circular metallic badge with extruded lettering */
+runSectionScene(document.getElementById('about-3d-canvas'), {
+    cameraZ: 6.4, fov: 34,
+    build(scene) {
+        const medallion = new THREE.Group();
+        const bodyMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0x0b2117, metalness: 0.78, roughness: 0.28,
+            clearcoat: 1, clearcoatRoughness: 0.16,
+            emissive: 0x002b17, emissiveIntensity: 0.55
+        });
+        const rimMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0x087a49, metalness: 0.88, roughness: 0.2,
+            clearcoat: 1, emissive: 0x00391e, emissiveIntensity: 0.45
+        });
+        const face = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.72, 0.22, 128), bodyMaterial);
+        face.rotation.x = Math.PI / 2;
+        medallion.add(face);
+
+        const outerRim = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.075, 18, 128), rimMaterial);
+        medallion.add(outerRim);
+        const innerRim = new THREE.Mesh(
+            new THREE.TorusGeometry(1.48, 0.012, 8, 128),
+            new THREE.MeshBasicMaterial({ color: 0x00ff88, transparent: true, opacity: 0.42 })
+        );
+        innerRim.position.z = 0.125;
+        medallion.add(innerRim);
+
+        const loader = new FontLoader();
+        loader.load(
+            'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/helvetiker_bold.typeface.json',
+            font => {
+                const textGeometry = new TextGeometry('SP', {
+                    font, size: 1.02, depth: 0.19,
+                    curveSegments: 16,
+                    bevelEnabled: true,
+                    bevelThickness: 0.035,
+                    bevelSize: 0.025,
+                    bevelSegments: 4
+                });
+                textGeometry.computeBoundingBox();
+                textGeometry.center();
+                const textMaterial = new THREE.MeshPhysicalMaterial({
+                    color: 0x20e889, metalness: 0.72, roughness: 0.2,
+                    clearcoat: 1, clearcoatRoughness: 0.12,
+                    emissive: 0x004b29, emissiveIntensity: 0.65
+                });
+                const lettering = new THREE.Mesh(textGeometry, textMaterial);
+                lettering.position.z = 0.19;
+                medallion.add(lettering);
+            },
+            undefined,
+            error => console.warn('Не удалось загрузить 3D-шрифт SP:', error)
+        );
+
+        const glow = new THREE.PointLight(0x00ff88, 16, 8);
+        glow.position.set(-1.2, 1.5, 2.8);
+        scene.add(glow);
+        const fill = new THREE.PointLight(0x10b981, 8, 7);
+        fill.position.set(1.5, -1.2, 1.8);
+        scene.add(fill);
+        medallion.rotation.x = -0.08;
+        medallion.rotation.y = -0.12;
+        scene.add(medallion);
+        return { medallion, innerRim };
+    }
+}, (o, t) => {
+    o.medallion.rotation.y = -0.12 + Math.sin(t * 0.32) * 0.16;
+    o.medallion.rotation.x = -0.08 + Math.sin(t * 0.25) * 0.045;
+    o.medallion.position.y = Math.sin(t * 0.55) * 0.045;
+    o.innerRim.rotation.z = t * 0.035;
+});
+
+/* 3D LAPTOP MODEL */
+runSectionScene(document.getElementById('laptop-3d-canvas'), {
+    cameraZ: 7.7, fov: 36,
+    build(scene) {
+        const laptop = new THREE.Group();
+        const darkMetal = new THREE.MeshPhysicalMaterial({ color: 0x17251e, metalness: 0.88, roughness: 0.25, clearcoat: 0.8 });
+        const edgeMetal = new THREE.MeshStandardMaterial({ color: 0x426b54, metalness: 0.85, roughness: 0.28 });
+        const screenMat = new THREE.MeshBasicMaterial({ color: 0x06150e });
+        const green = new THREE.MeshBasicMaterial({ color: 0x00ff88 });
+        const base = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.16, 2.55), darkMetal);
+        base.position.y = -0.78;
+        laptop.add(base);
+        const frontEdge = new THREE.Mesh(new THREE.BoxGeometry(3.82, 0.035, 0.035), edgeMetal);
+        frontEdge.position.set(0, -0.69, 1.25);
+        laptop.add(frontEdge);
+        const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.55, 24), edgeMetal);
+        hinge.rotation.z = Math.PI / 2;
+        hinge.position.set(0, -0.67, -1.12);
+        laptop.add(hinge);
+        const screenGroup = new THREE.Group();
+        screenGroup.position.set(0, -0.68, -1.1);
+        screenGroup.rotation.x = -0.23;
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(3.85, 2.35, 0.13), darkMetal);
+        lid.position.y = 1.13;
+        screenGroup.add(lid);
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(3.58, 2.08), screenMat);
+        screen.position.set(0, 1.14, 0.071);
+        screenGroup.add(screen);
+        // Minimal glowing code-like lines on the display
+        for (let i = 0; i < 7; i++) {
+            const line = new THREE.Mesh(new THREE.BoxGeometry(0.65 + (i % 3) * 0.25, 0.025, 0.012), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x168f5b : 0x00ff88, transparent: true, opacity: 0.72 }));
+            line.position.set(-1.15 + (i % 2) * 0.18, 1.82 - i * 0.19, 0.145);
+            screenGroup.add(line);
+        }
+        const screenGlow = new THREE.PointLight(0x00ff88, 4.5, 5);
+        screenGlow.position.set(0, 1.1, 0.6);
+        screenGroup.add(screenGlow);
+        laptop.add(screenGroup);
+        // Keyboard deck and individual keys
+        const keyMaterial = new THREE.MeshStandardMaterial({ color: 0x557263, metalness: 0.55, roughness: 0.4, emissive: 0x002512, emissiveIntensity: 0.35 });
+        for (let row = 0; row < 4; row++) {
+            for (let col = 0; col < 13; col++) {
+                const key = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.025, 0.17), keyMaterial);
+                key.position.set(-1.42 + col * 0.235, -0.675, -0.82 + row * 0.23);
+                laptop.add(key);
+            }
+        }
+        const trackpad = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.012, 0.52), edgeMetal);
+        trackpad.position.set(0, -0.674, 0.78);
+        laptop.add(trackpad);
+        const underGlow = new THREE.PointLight(0x00ff88, 8, 8);
+        underGlow.position.set(0, -1.2, 0.2);
+        scene.add(underGlow);
+        laptop.rotation.x = 0.12;
+        laptop.rotation.y = -0.28;
+        laptop.scale.setScalar(0.93);
+        scene.add(laptop);
+        return { laptop, screenGroup };
+    }
+}, (o, t) => {
+    o.laptop.rotation.y = -0.28 + Math.sin(t * 0.42) * 0.22;
+    o.laptop.rotation.x = 0.12 + Math.sin(t * 0.55) * 0.035;
+    o.laptop.position.y = Math.sin(t * 0.8) * 0.08;
+    o.screenGroup.rotation.y = Math.sin(t * 0.35) * 0.035;
+});
+
+</script>
+
+<script>
+
+/* REQUEST FORM / MESSENGER HANDOFF */
+(() => {
+    const form = document.getElementById('requestForm');
+    const nameInput = document.getElementById('requestName');
+    const typeInput = document.getElementById('requestType');
+    const descriptionInput = document.getElementById('requestDescription');
+    const contactInput = document.getElementById('requestContact');
+    const nameHint = document.getElementById('nameHint');
+    const descriptionHint = document.getElementById('descriptionHint');
+    const modal = document.getElementById('messengerModal');
+    const closeButton = document.getElementById('closeMessengerModal');
+    const preview = document.getElementById('requestPreview');
+    const telegramLink = document.getElementById('sendTelegram');
+    const vkLink = document.getElementById('sendVK');
+    const copyRequestButton = document.getElementById('copyRequest');
+    let lastFocusedElement = null;
+    let currentMessage = '';
+
+    function setInvalid(input, hint, message) {
+        input.classList.add('field-error');
+        input.setAttribute('aria-invalid', 'true');
+        hint.textContent = message;
+    }
+
+    function clearInvalid(input, hint) {
+        input.classList.remove('field-error');
+        input.removeAttribute('aria-invalid');
+        hint.textContent = '';
+    }
+
+    nameInput.addEventListener('input', () => clearInvalid(nameInput, nameHint));
+    descriptionInput.addEventListener('input', () => clearInvalid(descriptionInput, descriptionHint));
+
+    function buildMessage() {
+        const name = nameInput.value.trim();
+        const type = typeInput.value;
+        const description = descriptionInput.value.trim();
+        const contact = contactInput.value.trim() || 'Не указан';
+        return `Привет, Семён! Хочу обсудить проект.\nИмя: ${name}\nЗадача: ${type}\nОписание: ${description}\nКонтакт для связи: ${contact}`;
+    }
+
+    function openModal() {
+        lastFocusedElement = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        closeButton.focus();
+    }
+
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const nameValid = nameInput.value.trim().length > 0;
+        const descriptionValid = descriptionInput.value.trim().length > 0;
+        clearInvalid(nameInput, nameHint);
+        clearInvalid(descriptionInput, descriptionHint);
+
+        if (!nameValid || !descriptionValid) {
+            if (!nameValid) setInvalid(nameInput, nameHint, 'Пожалуйста, укажите имя.');
+            if (!descriptionValid) setInvalid(descriptionInput, descriptionHint, 'Добавьте краткое описание задачи.');
+            ( !nameValid ? nameInput : descriptionInput ).focus();
+            return;
+        }
+
+        currentMessage = buildMessage();
+        const encodedText = encodeURIComponent(currentMessage);
+        preview.textContent = currentMessage;
+        telegramLink.href = `https://t.me/bog_program?text=${encodedText}`;
+        vkLink.href = `https://vk.me/id1110607899?text=${encodedText}`;
+        openModal();
+    });
+
+    closeButton.addEventListener('click', closeModal);
+    modal.addEventListener('click', event => {
+        if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    copyRequestButton.addEventListener('click', async () => {
+        if (!currentMessage) return;
+        try {
+            await navigator.clipboard.writeText(currentMessage);
+        } catch (error) {
+            const temporary = document.createElement('textarea');
+            temporary.value = currentMessage;
+            temporary.style.position = 'fixed';
+            temporary.style.opacity = '0';
+            document.body.appendChild(temporary);
+            temporary.select();
+            document.execCommand('copy');
+            temporary.remove();
+        }
+        copyRequestButton.textContent = '✓ Текст заявки скопирован';
+        setTimeout(() => { copyRequestButton.textContent = '⧉ Просто скопировать текст заявки'; }, 2200);
+    });
+})();
+</script>
+
+</body>
+</html>
